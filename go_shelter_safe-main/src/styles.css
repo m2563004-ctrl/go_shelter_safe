@@ -1,0 +1,198 @@
+/* styles.css */
+
+h1 {
+    text-align: center;
+    margin: 16px 0 8px;
+}
+
+#map {
+    height: 600px;
+    width: 80%;
+    max-width: 1100px;
+    margin: 20px auto;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+#nearest-info {
+    width: 80%;
+    max-width: 1100px;
+    margin: 12px auto 10px;
+    padding: 15px;
+    border-radius: 5px;
+    font-size: 1.05em;
+    box-sizing: border-box;
+}
+
+/* 現在地の入力欄（長い住所や緯度経度も見切れにくくする） */
+#start {
+    width: 100%;
+    max-width: 460px;
+    padding: 8px 10px;
+    font-size: 0.95em;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+    box-sizing: border-box;
+    vertical-align: middle;
+}
+
+/* GPSボタン・ルート表示ボタンの共通スタイル */
+#gps-location-button,
+#show-route-button {
+    padding: 10px 20px;
+    font-size: 0.95em;
+    font-weight: bold;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+/* GPSで現在地を取得ボタン（青系） */
+#gps-location-button {
+    background-color: #1976D2;
+}
+
+#gps-location-button:hover {
+    background-color: #1565C0;
+}
+
+/* ルート表示ボタン（緑系） */
+#show-route-button {
+    background-color: #4CAF50;
+}
+
+#show-route-button:hover {
+    background-color: #43A047;
+}
+
+/* ボタン無効時のスタイル */
+#gps-location-button:disabled,
+#show-route-button:disabled {
+    background-color: #ccc !important;
+    cursor: not-allowed;
+}
+
+/* ルート詳細情報のスタイル */
+#route-details {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #D32F2F;
+    line-height: 1.5;
+}
+
+/* 災害選択パネル（横並び・通常配置で下の文字と重ならない） */
+#disaster-selector {
+    position: static;
+    width: fit-content;
+    max-width: calc(100% - 24px);
+    margin: 10px auto;
+    padding: 12px 16px;
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    box-sizing: border-box;
+}
+
+.selector-title {
+    font-size: 0.9em;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #333;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 6px;
+    text-align: center;
+}
+
+/* 4つのボタンを横並び（狭い画面では自動で折り返す） */
+.disaster-buttons {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.disaster-btn {
+    width: auto;
+    flex: 0 0 auto;
+    padding: 8px 14px;
+    font-size: 0.9em;
+    font-weight: bold;
+    color: #333;
+    background-color: #f5f5f5;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+
+.disaster-btn:hover {
+    background-color: #e0e0e0;
+}
+
+/* 選択中のボタンスタイル（災害ごとに色分け） */
+.disaster-btn.active[data-disaster="flood"] {
+    background-color: #0288D1;
+    color: white;
+    border-color: #01579B;
+}
+
+.disaster-btn.active[data-disaster="landslide"] {
+    background-color: #E65100;
+    color: white;
+    border-color: #BF360C;
+}
+
+.disaster-btn.active[data-disaster="collapse"] {
+    background-color: #D32F2F;
+    color: white;
+    border-color: #B71C1C;
+}
+
+.disaster-btn.active[data-disaster="liquefaction"] {
+    background-color: #7D5A44;
+    color: white;
+    border-color: #5D4037;
+}
+
+/* ボタンの押し込み反応 */
+.disaster-btn:active,
+#gps-location-button:active,
+#show-route-button:active {
+    transform: scale(0.97);
+}
+
+/* 選択中の災害表示（重複していた2か所を1つに統合） */
+#selected-disaster-status {
+    margin-top: 8px;
+    font-size: 0.85em;
+    color: #333;
+    font-weight: bold;
+    line-height: 1.4;
+    text-align: center;
+}
+
+/* スマホ画面向けの調整 */
+@media (max-width: 600px) {
+    #map {
+        width: 95%;
+        height: 450px;
+    }
+
+    #nearest-info {
+        width: 95%;
+        padding: 12px;
+        font-size: 1em;
+    }
+
+    #start {
+        max-width: 100%;
+        margin-top: 6px;
+    }
+}
